@@ -1,0 +1,34 @@
+\documentclass[11pt]{article}
+\usepackage{../miestilo}
+
+\begin{document}
+
+% Encabezado superior (izquierda: nombre del problema | derecha: fuente y fecha)
+\encabezado{IMO 1959}{Olimpiada Internacional de Matemáticas, \today}
+
+% Caja morada con el enunciado
+\begin{problema}[Enunciado del problema]
+ Demuestra que para cualquier número natural $n$, la fracción
+\[
+\frac{21n + 4}{14n + 3}
+\]
+es irreducible.
+\end{problema}
+
+% Tu solución
+\begin{proof}
+    Sea $d = \gcd(21n + 4, 14n + 3)$. Queremos demostrar que $d = 1$ para todo número natural $n$.
+    Por la identidad de Bézout, 
+    \[
+        d = (21n+4)x + (14n+3)y
+    \]
+    para algunos enteros $x$ y $y$.
+    Buscamos encontrar valores enteros $x$ y $y$ para los cuales esta combinación lineal sea igual a $1$. Reemplazando $x = -2$ y $y = 3$, obtenemos:
+    \[
+        (21n+4)(-2) + (14n+3)(3) = -42n - 8 + 42n + 9 = 1.
+    \]
+    Como $d = \gcd(21n + 4, 14n + 3)$ divide a cualquier combinación lineal de ambos números, se tiene que $d \mid 1$. Dado que $d > 0$, concluimos que $\gcd(21n + 4, 14n + 3) = 1$, y por lo tanto la fracción es irreducible.
+\end{proof}
+
+
+\end{document}
