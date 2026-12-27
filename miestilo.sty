@@ -1,0 +1,193 @@
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage[usenames,dvipsnames,svgnames]{xcolor}
+\usepackage{mathrsfs}
+\usepackage[shortlabels]{enumitem}
+\usepackage{mathtools}
+\usepackage{microtype}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+
+%% Asymptote activado
+\usepackage{asymptote}
+\begin{asydef}
+	defaultpen(fontsize(10pt));
+	size(8cm); // tamaño predeterminado razonable
+	usepackage("amsmath");
+	usepackage("amssymb");
+	settings.tex="pdflatex";
+	settings.outformat="pdf";
+	// Reemplazo para olympiad+cse5 que no es estándar
+	import geometry;
+	// Recalibrar fill y filldraw para cónicas
+	void filldraw(picture pic = currentpicture, conic g, pen fillpen=defaultpen, pen drawpen=defaultpen)
+		{ filldraw(pic, (path) g, fillpen, drawpen); }
+	void fill(picture pic = currentpicture, conic g, pen p=defaultpen)
+		{ filldraw(pic, (path) g, p); }
+	// Funciones útiles de geometría
+	pair foot(pair P, pair A, pair B) { return foot(triangle(A,B,P).VC); }
+	pair orthocenter(pair A, pair B, pair C) { return orthocentercenter(A,B,C); }
+	pair centroid(pair A, pair B, pair C) { return (A+B+C)/3; }
+	// Abreviaciones estilo cse5
+	path CP(pair P, pair A) { return circle(P, abs(A-P)); }
+	path CR(pair P, real r) { return circle(P, r); }
+	pair IP(path p, path q) { return intersectionpoints(p,q)[0]; }
+	pair OP(path p, path q) { return intersectionpoints(p,q)[1]; }
+	path Line(pair A, pair B, real a=0.6, real b=a) { return (a*(A-B)+A)--(b*(B-A)+B); }
+	// Otras funciones útiles estilo cse5
+	picture CC() {
+		picture p=rotate(0)*currentpicture;
+		currentpicture.erase();
+		return p;
+	}
+	pair MP(Label s, pair A, pair B = plain.S, pen p = defaultpen) {
+		Label L = s;
+		L.s = "$"+s.s+"$";
+		label(L, A, B, p);
+		return A;
+	}
+	pair Drawing(Label s = "", pair A, pair B = plain.S, pen p = defaultpen) {
+		dot(MP(s, A, B, p), p);
+		return A;
+	}
+	path Drawing(path g, pen p = defaultpen, arrowbar ar = None) {
+		draw(g, p, ar);
+		return g;
+	}
+\end{asydef}
+
+%% Macros
+\providecommand{\ol}{\overline}
+\providecommand{\ul}{\underline}
+\providecommand{\wt}{\widetilde}
+\providecommand{\wh}{\widehat}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\half}{\frac{1}{2}}
+\providecommand{\inv}{^{-1}}
+\newcommand{\dang}{\measuredangle} %% Ángulo dirigido
+\providecommand{\CC}{\mathbb C}
+\providecommand{\FF}{\mathbb F}
+\providecommand{\NN}{\mathbb N}
+\providecommand{\QQ}{\mathbb Q}
+\providecommand{\RR}{\mathbb R}
+\providecommand{\ZZ}{\mathbb Z}
+\providecommand{\ts}{\textsuperscript}
+\providecommand{\dg}{^\circ}
+\providecommand{\ii}{\item}
+\DeclareMathOperator*{\lcm}{mcm}
+\DeclareMathOperator*{\argmin}{arg min}
+\DeclareMathOperator*{\argmax}{arg max}
+
+%% Colores estilo Evan Chen
+\definecolor{evanPurpleDark}{HTML}{5E5B74}
+\definecolor{evanPurpleLight}{HTML}{F3F2F8}
+\definecolor{evanClaimGreen}{HTML}{008A52}
+\definecolor{evanClaimLight}{HTML}{F0F7F4}
+\definecolor{evanBlue}{HTML}{004B8D}
+\definecolor{evanLightBlue}{HTML}{EDF4FC}
+\definecolor{evanRed}{HTML}{B31B1B}
+\definecolor{evanLightRed}{HTML}{FDF2F2}
+
+%% Caja para el enunciado del Problema (barra superior morada/grisácea y esquinas redondeadas)
+\newtcolorbox{problema}[1][Enunciado del problema]{
+  enhanced, breakable,
+  colback=evanPurpleLight,
+  colframe=evanPurpleDark,
+  colbacktitle=evanPurpleDark,
+  coltitle=white,
+  fonttitle=\bfseries\sffamily,
+  title={#1},
+  boxrule=0.8pt,
+  arc=3pt,
+  top=6pt, bottom=6pt, left=8pt, right=8pt,
+  toptitle=3pt, bottomtitle=3pt
+}
+
+%% Entornos de teoremas en español
+\theoremstyle{definition}
+\newtheorem{theorem}{Teorema}
+\newtheorem{lemma}[theorem]{Lema}
+\newtheorem*{theorem*}{Teorema}
+\newtheorem*{lemma*}{Lema}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Observación}
+\newtheorem*{remark*}{Observación}
+
+%% Estilo específico para Afirmación / Claim (título verde sans-serif con raya larga —)
+\newtheoremstyle{evanclaim}
+  {3pt}{3pt}                                 % Espacio arriba y abajo
+  {\normalfont}                              % Fuente del cuerpo
+  {}                                         % Sangría
+  {\bfseries\sffamily\color{evanClaimGreen}} % Fuente del título
+  { ---}                                     % Puntuación después del título
+  {.5em}                                     % Espacio después del título
+  {}                                         % Especificación extra del título
+
+\theoremstyle{evanclaim}
+\newtheorem{claim}[theorem]{Afirmación}
+\newtheorem*{claim*}{Afirmación}
+
+%% Estilo de caja de Evan Chen aplicado a Teorema, Lema y Afirmación
+\tcolorboxenvironment{theorem}{
+  enhanced, breakable,
+  colback=evanLightRed, colframe=evanRed,
+  boxrule=0pt, leftrule=3pt, arc=0pt,
+  top=5pt, bottom=5pt, left=8pt, right=8pt
+}
+\tcolorboxenvironment{theorem*}{
+  enhanced, breakable,
+  colback=evanLightRed, colframe=evanRed,
+  boxrule=0pt, leftrule=3pt, arc=0pt,
+  top=5pt, bottom=5pt, left=8pt, right=8pt
+}
+\tcolorboxenvironment{lemma}{
+  enhanced, breakable,
+  colback=evanLightBlue, colframe=evanBlue,
+  boxrule=0pt, leftrule=3pt, arc=0pt,
+  top=5pt, bottom=5pt, left=8pt, right=8pt
+}
+\tcolorboxenvironment{lemma*}{
+  enhanced, breakable,
+  colback=evanLightBlue, colframe=evanBlue,
+  boxrule=0pt, leftrule=3pt, arc=0pt,
+  top=5pt, bottom=5pt, left=8pt, right=8pt
+}
+\tcolorboxenvironment{claim}{
+  enhanced, breakable,
+  colback=evanClaimLight, colframe=evanClaimGreen,
+  boxrule=0pt, leftrule=2.5pt, arc=0pt,
+  top=5pt, bottom=5pt, left=8pt, right=8pt
+}
+\tcolorboxenvironment{claim*}{
+  enhanced, breakable,
+  colback=evanClaimLight, colframe=evanClaimGreen,
+  boxrule=0pt, leftrule=2.5pt, arc=0pt,
+  top=5pt, bottom=5pt, left=8pt, right=8pt
+}
+\renewcommand{\proofname}{Demostración}
+
+\usepackage{titlesec}
+\definecolor{evanMagenta}{HTML}{D00070}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries\sffamily}
+  {\textcolor{evanMagenta}{\S\thesection}}{0.5em}{}
+
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\sffamily}
+  {\textcolor{evanMagenta}{\S\thesubsection}}{0.5em}{}
+
+  \usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{} % Limpia el encabezado y pie de página por defecto
+\renewcommand{\headrulewidth}{0.4pt} % Grosor de la línea horizontal
+\fancyfoot[C]{\thepage} % Número de página centrado abajo
+
+\newcommand{\encabezado}[2]{%
+  \fancyhead[L]{\small\bfseries\sffamily #1}%
+  \fancyhead[R]{\small\sffamily #2}%
+}

@@ -1,0 +1,75 @@
+\documentclass[11pt]{article}
+\usepackage{../miestilo}
+
+\begin{document}
+
+% Encabezado superior (izquierda: nombre del problema | derecha: fuente y fecha)
+\encabezado{Irán 2005}{Olimpiada de Irán, \today}
+
+% Caja morada con el enunciado
+\begin{problema}[Enunciado del problema]
+Sean $n, p > 1$ enteros positivos y $p$ un número primo. Dado que $n \mid p - 1$ y $p \mid n^3 - 1$, demuestra que $4p - 3$ es un cuadrado perfecto.
+\end{problema}
+
+% Tu solución
+\begin{proof}
+    Sabemos que $n \mid p-1$, lo que significa que existe un entero positivo $k$ tal que:
+    \begin{equation*}
+        p - 1 = kn \iff p = kn + 1.
+    \end{equation*}
+
+    Además, dado que $p \mid n^3 - 1$, podemos escribir:
+    \[
+    p \mid n^3 - 1 \iff p \mid (n - 1)(n^2 + n + 1)
+    \]
+lo cual significa que $p$ divide a $(n - 1)$ o a $(n^2 + n + 1)$.
+     
+    \begin{claim*}
+     $ p \nmid (n - 1) $.
+    \end{claim*}
+
+    \emph{Demostración de la afirmación.}
+
+
+   Sea $d = \gcd(p, n - 1)$, sabemos que:
+
+   \[
+   n\mid(p-1) \implies p-1 \geq n \iff p \geq n+1
+   \]
+    
+   Por lo tanto $p > n - 1$, lo que implica que,
+   \[ 
+   d = \gcd(p, n - 1) = 1.
+   \] 
+   Por lo tanto, $p \nmid (n - 1)$.
+
+   \qed
+   
+   Entonces, debemos tener que $p \mid (n^2 + n + 1)$.
+
+    Ahora, sustituimos $p = kn + 1$ en la ecuación $p \mid (n^2 + n + 1)$:
+    \[
+    kn + 1 \mid n^2 + n + 1.
+    \]
+
+    Observemos que si $nk + 1 \mid n^2 + n + 1$, entonces al multiplicar por $k$ y restar $n(nk + 1)$, obtenemos:
+\[
+  nk + 1 \mid k(n^2 + n + 1) - n(nk + 1) = nk + k - n.
+\]
+Como $k \ge 1$, se cumple que $nk + k - n = n(k - 1) + k > 0$, por lo que
+\[
+  nk + 1 \le nk + k - n \implies n + 1 \le k.
+\]
+En términos de $p$, esto implica que
+\[
+  p = nk + 1 \ge n(n + 1) + 1 = n^2 + n + 1.
+\]
+Sin embargo, como $p \mid n^2 + n + 1$ y ambos son positivos, también tenemos $p \le n^2 + n + 1$. En consecuencia, necesariamente $p = n^2 + n + 1$, y por lo tanto
+\[
+  4p - 3 = 4(n^2 + n + 1) - 3 = (2n + 1)^2,
+\]
+que es un cuadrado perfecto.
+\end{proof}
+
+
+\end{document}
