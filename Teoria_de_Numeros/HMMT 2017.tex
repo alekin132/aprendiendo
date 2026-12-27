@@ -1,0 +1,46 @@
+\documentclass[11pt]{article}
+\usepackage{../miestilo}
+
+\begin{document}
+
+\encabezado{HMMT 2017}{Harvard-MIT Mathematics Tournament, \today}
+\begin{problema}[Enunciado del problema]
+Encuentra todos los pares $(a, b)$ de enteros positivos tales que $a^{2017} + b$ es un múltiplo de $ab$.
+\end{problema}
+
+\begin{proof}
+  Podemos reescribir la condición dada como:
+    \[
+        ab \mid a^{2017} + b \implies a,b \mid a^{2017} + b.
+    \]
+
+    Del cual se obtiene que,
+  \begin{align*}
+    a \mid a^{2017} + b &\iff a\mid b \\
+    b \mid a^{2017} + b &\iff b\mid a^{2017}.
+ \end{align*}
+ 
+  Por lo tanto, podemos escribir $b = ka$ para algún entero positivo $k$. Sustituyendo esto en la segunda condición, obtenemos:
+  \[
+    ka \mid a^{2017} \iff  k\mid a^{2016}.
+  \]
+  
+  Además, al reemplazar en la condición original:
+  \[
+    ka^2 \mid a^{2017} + ka \iff ka^2 \mid a(a^{2016} + k) \iff ka \mid a^{2016} + k.
+  \]
+
+  Nos damos cuenta que obtenemos la misma condición que antes,pero con un exponente más pequeño. Por lo tanto, podemos repetir este proceso hasta que lleguemos a:
+  \[
+    la \mid 1 + l \implies l \mid 1 \iff l = 1,
+  \]
+ para algún $l$ entero positivo. Por lo tanto, $a \in \{1, 2\}$.
+  
+ \begin{casos}
+  \ii ($a = 1$) Se obtiene $b = 1$, por lo que $(a,b) = (1,1)$ y $1 \cdot 1 \mid 1^{2017} + 1$.
+  \ii ($a = 2$) Se obtiene $b = 2^{2017}$, por lo que $(a,b) = (2,2^{2017})$ y $2 \cdot 2^{2017} \mid 2^{2017} + 2^{2017}$.
+\end{casos}
+ En conclusión, los pares de enteros positivos que satisfacen la condición dada son $(1,1)$ y $(2,2^{2017})$.
+
+\end{proof}
+\end{document}

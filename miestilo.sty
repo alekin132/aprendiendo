@@ -191,3 +191,16 @@
   \fancyhead[L]{\small\bfseries\sffamily #1}%
   \fancyhead[R]{\small\sffamily #2}%
 }
+
+\newtcolorbox{casos}[1][Análisis por casos]{
+  enhanced, breakable,
+  colback=evanLightBlue,
+  colframe=evanBlue,
+  boxrule=0pt, leftrule=2.5pt, arc=0pt,
+  top=5pt, bottom=5pt, left=8pt, right=8pt,
+  before upper={%
+    {\bfseries\sffamily\color{evanBlue}#1}\par\vspace{3pt}
+    \begin{enumerate}[label=\textbf{Caso \arabic*:}, leftmargin=*, itemsep=3pt]
+  },
+  after upper={\end{enumerate}}
+}
