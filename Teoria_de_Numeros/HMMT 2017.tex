@@ -10,37 +10,31 @@ Encuentra todos los pares $(a, b)$ de enteros positivos tales que $a^{2017} + b$
 
 \begin{proof}
   Podemos reescribir la condición dada como:
-    \[
-        ab \mid a^{2017} + b \implies a,b \mid a^{2017} + b.
-    \]
-
-    Del cual se obtiene que,
-  \begin{align*}
-    a \mid a^{2017} + b &\iff a\mid b \\
-    b \mid a^{2017} + b &\iff b\mid a^{2017}.
- \end{align*}
- 
-  Por lo tanto, podemos escribir $b = ka$ para algún entero positivo $k$. Sustituyendo esto en la segunda condición, obtenemos:
   \[
-    ka \mid a^{2017} \iff  k\mid a^{2016}.
+    ab \mid a^{2017} + b \implies a,b \mid a^{2017} + b.
   \]
-  
-  Además, al reemplazar en la condición original:
+  De lo cual se obtiene que:
+  \begin{align*}
+    a \mid a^{2017} + b &\iff a \mid b, \\
+    b \mid a^{2017} + b &\iff b \mid a^{2017}.
+  \end{align*}
+
+  Por lo tanto, podemos escribir $b = ka$ para algún entero positivo $k$. Sustituyendo esto en la condición original, obtenemos:
   \[
     ka^2 \mid a^{2017} + ka \iff ka^2 \mid a(a^{2016} + k) \iff ka \mid a^{2016} + k.
   \]
 
-  Nos damos cuenta que obtenemos la misma condición que antes,pero con un exponente más pequeño. Por lo tanto, podemos repetir este proceso hasta que lleguemos a:
+  En general, mientras el exponente $n$ sea mayor o igual que $1$, de $ka \mid a^n + k$ se deduce $a \mid a^n + k \iff a \mid k$, por lo que podemos escribir $k = k'a$ y reducir la condición a $k'a \mid a^{n-1} + k'$. Repitiendo este proceso $2017$ veces, llegamos a que existe un entero positivo $l$ tal que $b = l a^{2017}$ y:
   \[
-    la \mid 1 + l \implies l \mid 1 \iff l = 1,
+    la \mid 1 + l \implies l \mid 1 + l \iff l \mid 1 \iff l = 1.
   \]
- para algún $l$ entero positivo. Por lo tanto, $a \in \{1, 2\}$.
-  
- \begin{casos}
-  \ii ($a = 1$) Se obtiene $b = 1$, por lo que $(a,b) = (1,1)$ y $1 \cdot 1 \mid 1^{2017} + 1$.
-  \ii ($a = 2$) Se obtiene $b = 2^{2017}$, por lo que $(a,b) = (2,2^{2017})$ y $2 \cdot 2^{2017} \mid 2^{2017} + 2^{2017}$.
-\end{casos}
- En conclusión, los pares de enteros positivos que satisfacen la condición dada son $(1,1)$ y $(2,2^{2017})$.
+  Reemplazando $l = 1$ en $la \mid 1 + l$, obtenemos $a \mid 2$, por lo tanto $a \in \{1, 2\}$.
 
+  \begin{casos}
+    \ii ($a = 1$) Como $b = l a^{2017} = 1$, se obtiene $(a,b) = (1,1)$ y se verifica $1 \cdot 1 \mid 1^{2017} + 1$.
+    \ii ($a = 2$) Como $b = l a^{2017} = 2^{2017}$, se obtiene $(a,b) = (2,2^{2017})$ y se verifica $2 \cdot 2^{2017} \mid 2^{2017} + 2^{2017}$.
+  \end{casos}
+
+  En conclusión, los únicos pares de enteros positivos que satisfacen la condición dada son $(1,1)$ y $(2,2^{2017})$.
 \end{proof}
 \end{document}
