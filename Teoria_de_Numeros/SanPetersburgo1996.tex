@@ -1,0 +1,35 @@
+
+\documentclass[11pt]{article}
+\usepackage{../miestilo}
+
+\begin{document}
+\encabezado{San Petersburgo 1996}{Olimpiada Matemática, \today}
+
+\begin{problema}[Enunciado del problema]
+Halla todos los enteros positivos $n$ tales que
+\[
+3^{n-1} + 5^{n-1} \mid 3^n + 5^n.
+\]\end{problema}
+
+\begin{proof}
+Manipulando la expresión, tenemos
+\begin{align*}
+    3^{n-1} + 5^{n-1} &\mid (3^n + 5^n) - 3(3^{n-1} + 5^{n-1}) \\
+    3^{n-1} + 5^{n-1} &\mid 5^n - 3 \cdot 5^{n-1} = 2 \cdot 5^{n-1}.
+\end{align*}
+
+Observemos que para todo $n \ge 1$, la suma $3^{n-1} + 5^{n-1}$ es par (suma de dos impares). Como $3^{n-1} + 5^{n-1}$ divide a $2 \cdot 5^{n-1}$, cualquier divisor de $2 \cdot 5^{n-1}$ distinto del propio número es a lo sumo $5^{n-1}$. 
+
+Sin embargo, para $n > 1$ se cumple que
+\[
+    5^{n-1} < 3^{n-1} + 5^{n-1} < 2 \cdot 5^{n-1},
+\]
+por lo que $3^{n-1} + 5^{n-1}$ no puede dividir a $2 \cdot 5^{n-1}$ (una contradicción).
+
+Finalmente, para $n = 1$ verificamos que sí cumple:
+\[
+    3^0 + 5^0 = 2 \mid 8 = 3^1 + 5^1.
+\]
+Por lo tanto, la única solución es $n = 1$.
+\end{proof}
+\end{document}
