@@ -1,0 +1,43 @@
+
+\documentclass[11pt]{article}
+\usepackage{../miestilo}
+
+\begin{document}
+
+\encabezado{OMR}{Olimpiada de Rumania, \today}
+
+\begin{problema}[Enunciado del problema]
+    Sean $a$ y $b$ enteros positivos tales que existe un número primo $p$ con la propiedad de que $\lcm(a, a + p) = \lcm(b, b + p)$. Demuestre que $a = b$.
+\end{problema}
+
+\begin{proof}
+    Sabemos que el producto del mínimo común múltiplo y el máximo común divisor de dos enteros positivos es igual al producto de estos. Por lo tanto, tenemos:
+    \[ 
+     \frac{(a)(a + p)}{\gcd(a, a + p)} = \frac{(b)(b + p)}{\gcd(b, b + p)}
+    \]
+    que se puede reescribir como:
+    \[
+     (a)(a + p) \cdot \gcd(b, p) = (b)(b + p) \cdot \gcd(a, p)
+    \]
+
+     \begin{casos}[Análisis por casos]
+      \ii $\gcd(a, p) \neq \gcd(b, p)$: En este caso, sin pérdida de generalidad, supongamos que $\gcd(a, p) = 1$ y $\gcd(b, p) = p$. Entonces $b = pk$ para algún entero positivo $k$, y al sustituir en la ecuación obtenemos:
+\[
+    a(a + p) \cdot p = (pk)(pk + p) = p^2 k(k + 1) \iff a(a + p) = pk(k + 1).
+\]
+Tomando módulo $p$ en ambos lados resulta:
+\[
+    a^2 \equiv 0 \pmod{p}.
+\]
+Como $p$ es primo, esto implica que $p \mid a$, lo cual contradice que $\gcd(a, p) = 1$. Por lo tanto, este caso no puede ocurrir.
+      \item $\gcd(a, p) = \gcd(b, p)$: En este caso, tenemos que $\gcd(a, p) = \gcd(b, p) = d$ para algún entero positivo $d$. Entonces:
+       
+        \[
+         (a)(a + p) = (b)(b + p)
+        \]
+        Esto implica que $a = b$.
+  \end{casos}
+
+    \end{proof}
+
+\end{document}
